@@ -1,6 +1,9 @@
+const Note=require('./models/note')
+require('dotenv').config()
 const express=require('express')
 const app=express()
 const cors=require('cors')
+const { default: note } = require('../Frontend/src/services/note')
 
 let notes = [
   {
@@ -28,7 +31,9 @@ app.get('/', (request, response)=>{
 })
 
 app.get('/api/notes/', (request, response)=>{
-    response.json(notes)
+    note.find({}).then(notes=>{
+        response.json(notes)
+    })
 })
 
 app.get('/api/notes/:id', (request, response)=>{
@@ -55,7 +60,7 @@ app.delete('/api/notes/:id', (request, response)=>{
     response.status(204).end()
 })
 
-const PORT=process.env.PORT || 3001
+const PORT=process.env.PORT
 app.listen(PORT,()=>{
     console.log(`Sever running on port ${PORT}`)
 })
